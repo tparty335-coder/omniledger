@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>النظام المحاسبي المتكامل — عرض تقديمي</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Cairo',sans-serif;background:#0a0f1e;color:#e8eaf6;direction:rtl}
+
+  /* HERO */
+  .hero{background:linear-gradient(135deg,#1565C0 0%,#0D47A1 40%,#00897B 100%);
+    padding:70px 40px;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;
+    background:radial-gradient(circle at 30% 50%,rgba(255,255,255,.08),transparent 60%)}
+  .hero h1{font-size:3rem;font-weight:900;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.4);margin-bottom:12px}
+  .hero .subtitle{font-size:1.3rem;color:#B3E5FC;margin-bottom:28px}
+  .badge{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);
+    border-radius:50px;padding:8px 24px;font-size:.95rem;color:#fff;backdrop-filter:blur(6px)}
+
+  /* SECTIONS */
+  .section{padding:56px 40px;max-width:1100px;margin:0 auto}
+  .section-title{font-size:1.8rem;font-weight:900;color:#4FC3F7;border-right:5px solid #00897B;
+    padding-right:16px;margin-bottom:32px}
+
+  /* STATS ROW */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+    background:#0d1b2e;padding:36px 40px;border-bottom:1px solid #1a2a3a}
+  .stat{text-align:center}
+  .stat .num{font-size:2.6rem;font-weight:900;color:#4FC3F7}
+  .stat .lbl{font-size:.9rem;color:#90A4AE;margin-top:4px}
+
+  /* SHEETS GRID */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+  .card{background:#111d30;border:1px solid #1e3a5f;border-radius:14px;
+    padding:22px 20px;transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 8px 28px rgba(79,195,247,.15)}
+  .card .icon{font-size:1.8rem;margin-bottom:10px}
+  .card h3{font-size:1rem;font-weight:700;color:#E3F2FD;margin-bottom:6px}
+  .card p{font-size:.85rem;color:#78909C;line-height:1.6}
+  .card .tag{display:inline-block;background:#1565C0;color:#fff;
+    border-radius:30px;font-size:.72rem;padding:2px 10px;margin-top:8px}
+
+  /* FEATURES */
+  .features{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .feat{background:#111d30;border-right:4px solid #00897B;border-radius:10px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start}
+  .feat .ico{font-size:1.5rem;min-width:36px}
+  .feat h4{font-size:.95rem;font-weight:700;color:#E3F2FD;margin-bottom:4px}
+  .feat p{font-size:.82rem;color:#78909C}
+
+  /* FUTURE */
+  .future-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+  .future-card{background:linear-gradient(135deg,#0d2137,#112240);
+    border:1px solid #1e3a5f;border-radius:12px;padding:18px;text-align:center}
+  .future-card .ico{font-size:2rem;margin-bottom:8px}
+  .future-card h4{font-size:.9rem;font-weight:700;color:#4FC3F7;margin-bottom:6px}
+  .future-card p{font-size:.78rem;color:#78909C}
+
+  /* PRICING */
+  .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .price-card{background:#111d30;border:1px solid #1e3a5f;border-radius:16px;
+    padding:30px 24px;text-align:center;position:relative;overflow:hidden}
+  .price-card.highlight{border-color:#00897B;box-shadow:0 0 30px rgba(0,137,123,.25)}
+  .price-card .badge-best{position:absolute;top:14px;left:14px;background:#00897B;
+    color:#fff;font-size:.72rem;padding:3px 12px;border-radius:20px}
+  .price-card h3{font-size:1.1rem;font-weight:700;color:#E3F2FD;margin-bottom:14px}
+  .price-card .price{font-size:2rem;font-weight:900;color:#4FC3F7;margin:10px 0}
+  .price-card .price span{font-size:1rem;color:#78909C}
+  .price-card ul{list-style:none;text-align:right;margin-top:16px}
+  .price-card ul li{font-size:.82rem;color:#90A4AE;padding:5px 0;border-bottom:1px solid #1a2a3a}
+  .price-card ul li::before{content:'✓ ';color:#00897B}
+
+  /* TIMELINE */
+  .timeline{display:flex;gap:0;overflow:hidden;border-radius:12px}
+  .step{flex:1;padding:22px 18px;text-align:center;background:#111d30;border-left:1px solid #1a2a3a;position:relative}
+  .step:last-child{border-left:none}
+  .step .num{width:36px;height:36px;background:#1565C0;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-weight:900;
+    font-size:.95rem;margin:0 auto 10px}
+  .step h4{font-size:.88rem;font-weight:700;color:#4FC3F7;margin-bottom:4px}
+  .step p{font-size:.78rem;color:#78909C}
+
+  /* CTA */
+  .cta{background:linear-gradient(135deg,#1565C0,#00897B);
+    padding:60px 40px;text-align:center;margin-top:60px}
+  .cta h2{font-size:2.2rem;font-weight:900;color:#fff;margin-bottom:16px}
+  .cta p{font-size:1.1rem;color:#B3E5FC;margin-bottom:28px}
+  .cta-btn{display:inline-block;background:#fff;color:#1565C0;
+    font-family:'Cairo',sans-serif;font-weight:900;font-size:1.1rem;
+    padding:16px 44px;border-radius:50px;text-decoration:none;
+    box-shadow:0 6px 24px rgba(0,0,0,.3);transition:transform .2s}
+  .cta-btn:hover{transform:scale(1.04)}
+
+  /* FOOTER */
+  footer{background:#070d1a;padding:24px;text-align:center;color:#37474F;font-size:.82rem}
+
+  @media(max-width:768px){
+    .hero h1{font-size:2rem}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .pricing{grid-template-columns:1fr}
+    .timeline{flex-direction:column}
+    .step{border-left:none;border-bottom:1px solid #1a2a3a}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">🏆 الإنجاز العظيم — نظام محاسبي متكامل للفروع المتعددة</div>
+  <br><br>
+  <h1>النظام المحاسبي العبقري</h1>
+  <p class="subtitle">حل محاسبي متكامل وذكي — يُبنى بضغطة زر واحدة</p>
+  <div class="badge">17 ورقة عمل &nbsp;|&nbsp; 28 وظيفة آلية &nbsp;|&nbsp; ربط فوري لجميع الفروع</div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="num">17</div><div class="lbl">ورقة عمل في كل فرع</div></div>
+  <div class="stat"><div class="num">28</div><div class="lbl">دالة برمجية آلية</div></div>
+  <div class="stat"><div class="num">1,268</div><div class="lbl">سطر كود متكامل</div></div>
+  <div class="stat"><div class="num">30+</div><div class="lbl">حساب في دليل الحسابات</div></div>
+</div>
+
+<!-- SHEETS -->
+<div class="section">
+  <div class="section-title">📋 مكونات النظام — 17 ورقة عمل متكاملة</div>
+  <div class="grid">
+    <div class="card"><div class="icon">⚙️</div><h3>الإعدادات ودليل الحسابات</h3><p>مرجع مركزي لكل الحسابات، الموظفين، الشركاء والمشاريع. قوائم منسدلة ديناميكية.</p><span class="tag">مرجع مركزي</span></div>
+    <div class="card"><div class="icon">💵</div><h3>حركات الصندوق</h3><p>تسجيل يومي للإيرادات والمصروفات مع ترقيم تلقائي ورصيد جاري لحظي.</p><span class="tag">20 عمود</span></div>
+    <div class="card"><div class="icon">🏦</div><h3>البنوك (رئيسي + ثاني + ثالث)</h3><p>ثلاث ورقات بنكية متطابقة مع رصيد بنكي منفصل وحالة المطابقة.</p><span class="tag">29 عمود لكل بنك</span></div>
+    <div class="card"><div class="icon">🤝</div><h3>العهد</h3><p>ملخص عهد الموظفين مع التفاصيل. حالة مفتوحة/مغلقة/سالبة تلقائياً.</p><span class="tag">ملخص + تفصيل</span></div>
+    <div class="card"><div class="icon">🏗️</div><h3>المشاريع</h3><p>ملخص المشاريع مع نسبة الإنجاز، الإيرادات، المصروفات، وصافي الربح.</p><span class="tag">ملخص + تفصيل</span></div>
+    <div class="card"><div class="icon">👨‍💼</div><h3>الرواتب والموظفين</h3><p>بيانات الموظفين وكشف الرواتب الشهري مع حساب صافي المستحق آلياً.</p><span class="tag">كشف شهري آلي</span></div>
+    <div class="card"><div class="icon">🤲</div><h3>حسابات الشركاء</h3><p>ملخص وكشف تفصيلي لكل شريك، مع نصيب الأرباح والخسائر.</p><span class="tag">ملخص + تفصيل</span></div>
+    <div class="card"><div class="icon">👥</div><h3>العملاء</h3><p>كشف حساب العملاء مع إجمالي الفواتير، التحصيلات، والرصيد المستحق.</p><span class="tag">30 عميل</span></div>
+    <div class="card"><div class="icon">🏭</div><h3>الموردين</h3><p>كشف حساب الموردين مع إجمالي الفواتير، المدفوعات، والرصيد المستحق.</p><span class="tag">30 مورد</span></div>
+    <div class="card"><div class="icon">📉</div><h3>تحليل المصروفات</h3><p>تصنيف شهري/ربعي/سنوي للمصروفات مع مخططات بيانية ملونة.</p><span class="tag">تحليل زمني</span></div>
+    <div class="card"><div class="icon">📈</div><h3>تحليل الإيرادات</h3><p>نفس التحليل للإيرادات مع قدرة مقارنة بين الفترات الزمنية.</p><span class="tag">تحليل زمني</span></div>
+    <div class="card"><div class="icon">📝</div><h3>القيود اليومية</h3><p>قيد مزدوج مع تحقق توازن فوري ✅/⚠️ ومؤشر إجمالي في أعلى الصفحة.</p><span class="tag">قيد مزدوج</span></div>
+    <div class="card"><div class="icon">⚖️</div><h3>ميزان المراجعة</h3><p>يُستخرج تلقائياً من القيود اليومية مع تنسيق ألوان حسب مستوى الحساب.</p><span class="tag">آلي 100%</span></div>
+    <div class="card"><div class="icon">📊</div><h3>التقارير المالية</h3><p>10 تقارير رئيسية: صندوق، إيرادات، مصروفات، أرباح، مشاريع، عهد، رواتب، عملاء، موردين، شركاء.</p><span class="tag">10 تقارير</span></div>
+    <div class="card"><div class="icon">🎯</div><h3>لوحة التحكم (Dashboard)</h3><p>KPIs فورية: رصيد الصندوق، البنوك، صافي الربح، مستحقات العملاء، ورسم بياني شهري.</p><span class="tag">مرئي + رسوم بيانية</span></div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div style="background:#0d1422;padding:56px 0">
+<div class="section" style="padding-top:0;padding-bottom:0">
+  <div class="section-title">⚡ المزايا الآلية الحالية</div>
+  <div class="features">
+    <div class="feat"><div class="ico">🔢</div><div><h4>ترقيم تلقائي للقيود</h4><p>كل حركة تأخذ رقم قيد تسلسلي تلقائياً بدون أي تدخل يدوي.</p></div></div>
+    <div class="feat"><div class="ico">💰</div><div><h4>رصيد جاري لحظي</h4><p>الرصيد يتحدث فور إدخال أي حركة في الصندوق أو البنوك أو العهد.</p></div></div>
+    <div class="feat"><div class="ico">✅</div><div><h4>تحقق توازن القيود</h4><p>مؤشر ذكي يضرب ✅ إذا تساوى المدين والدائن، ويرفع ⚠️ فوراً إذا لم يتساويا.</p></div></div>
+    <div class="feat"><div class="ico">📋</div><div><h4>قوائم منسدلة ديناميكية</h4><p>جميع القوائم مرتبطة بشيت الإعدادات — تعديل واحد ينعكس في كل الشيتات.</p></div></div>
+    <div class="feat"><div class="ico">🎨</div><div><h4>تنسيق شرطي ذكي</h4><p>رصيد سالب = أحمر، عهدة مفتوحة = أصفر، توازن = أخضر. بصرياً فورياً.</p></div></div>
+    <div class="feat"><div class="ico">🔒</div><div><h4>حماية المعادلات</h4><p>قائمة مخصصة لحماية كل خلية تحتوي معادلة من التعديل بالخطأ.</p></div></div>
+    <div class="feat"><div class="ico">🌐</div><div><h4>تجميع الفروع فورياً</h4><p>ملف مركزي يسحب بيانات كل الفروع تلقائياً — أي تغيير في الفرع يظهر فوراً.</p></div></div>
+    <div class="feat"><div class="ico">📅</div><div><h4>تحليل زمني متكامل</h4><p>كل حركة تُصنَّف تلقائياً بالشهر، الربع السنوي، والسنة للتحليل المقارن.</p></div></div>
+    <div class="feat"><div class="ico">☁️</div><div><h4>سحابة Google — بلا خوادم</h4><p>يعمل مباشرة على Google Cloud. لا حاجة لخوادم، تثبيت، أو صيانة تقنية.</p></div></div>
+    <div class="feat"><div class="ico">🇸🇦</div><div><h4>عربي 100%</h4><p>جميع الأوراق، القوائم، التنبيهات، والتقارير باللغة العربية الكاملة.</p></div></div>
+    <div class="feat"><div class="ico">⚙️</div><div><h4>قائمة نظام مخصصة</h4><p>قائمة "النظام المحاسبي" في Google Sheets بأزرار: بناء النظام، تحديث Dashboard، حماية المعادلات.</p></div></div>
+    <div class="feat"><div class="ico">📦</div><div><h4>نشر فوري لأي فرع جديد</h4><p>نسخ الملف + تغيير اسم الفرع = فرع جديد كامل خلال 5 دقائق.</p></div></div>
+  </div>
+</div>
+</div>
+
+<!-- FUTURE -->
+<div class="section">
+  <div class="section-title">🔮 التوسعات المستقبلية</div>
+  <div class="future-grid">
+    <div class="future-card"><div class="ico">📄</div><h4>تصدير PDF</h4><p>تقارير مهنية بشعار الشركة وتوقيع إلكتروني</p></div>
+    <div class="future-card"><div class="ico">🤖</div><h4>تحليل AI</h4><p>توقع التدفقات النقدية والإيرادات بالذكاء الاصطناعي</p></div>
+    <div class="future-card"><div class="ico">🔔</div><h4>تنبيهات فورية</h4><p>إشعارات بريد/واتساب عند تجاوز الميزانية أو خلل في التوازن</p></div>
+    <div class="future-card"><div class="ico">🌍</div><h4>متعدد العملات</h4><p>تحويل عملة ديناميكي في جميع الأوراق</p></div>
+    <div class="future-card"><div class="ico">🔗</div><h4>ربط تلقائي بالمبيعات</h4><p>صفقة عقار → قيد محاسبي تلقائي</p></div>
+    <div class="future-card"><div class="ico">🛡️</div><h4>سجل التدقيق</h4><p>كل تعديل محفوظ بالوقت والمستخدم والقيمة القديمة</p></div>
+    <div class="future-card"><div class="ico">📱</div><h4>تطبيق ويب مستقل</h4><p>نقل النظام لتطبيق ويب احترافي بصلاحيات دقيقة</p></div>
+    <div class="future-card"><div class="ico">👁️</div><h4>صلاحيات متدرجة</h4><p>محاسب الفرع يرى فرعه فقط — المدير يرى الكل</p></div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<div style="background:#0d1422;padding:56px 0">
+<div class="section" style="padding-top:0;padding-bottom:0">
+  <div class="section-title">💰 خيارات الاستثمار</div>
+  <div class="pricing">
+    <div class="price-card highlight">
+      <div class="badge-best">⭐ الأمثل الآن</div>
+      <h3>نظام Google Sheets</h3>
+      <div class="price">$3,600 <span>– $7,000</span></div>
+      <p style="color:#78909C;font-size:.82rem;margin-bottom:16px">ما يعادل 13,500 – 26,000 ر.س</p>
+      <ul>
+        <li>17 ورقة عمل جاهزة فوراً</li>
+        <li>28 دالة برمجية آلية</li>
+        <li>ملف تقارير مجمعة للفروع</li>
+        <li>دليل استخدام كامل</li>
+        <li>تدريب وتخصيص</li>
+        <li>لا تكلفة استضافة</li>
+      </ul>
+    </div>
+    <div class="price-card">
+      <h3>تطبيق ويب مستقل</h3>
+      <div class="price">$25,000 <span>– $50,000</span></div>
+      <p style="color:#78909C;font-size:.82rem;margin-bottom:16px">ما يعادل 94,000 – 187,000 ر.س</p>
+      <ul>
+        <li>Backend + قاعدة بيانات</li>
+        <li>واجهة مستخدم متقدمة</li>
+        <li>Dashboard احترافي</li>
+        <li>تصدير PDF بشعار الشركة</li>
+        <li>صلاحيات متدرجة</li>
+        <li>$500–$1,200/سنة استضافة</li>
+      </ul>
+    </div>
+    <div class="price-card">
+      <h3>دمج في نظام الشركة</h3>
+      <div class="price">$35,000 <span>– $70,000</span></div>
+      <p style="color:#78909C;font-size:.82rem;margin-bottom:16px">ما يعادل 131,000 – 262,000 ر.س</p>
+      <ul>
+        <li>كل مزايا التطبيق المستقل</li>
+        <li>ربط بالنظام الحالي للشركة</li>
+        <li>قيود محاسبية تلقائية</li>
+        <li>اختبار تكامل شامل</li>
+        <li>صيانة دورية</li>
+        <li>دعم فني مستمر</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- TIMELINE -->
+<div class="section">
+  <div class="section-title">🚀 خطوات التشغيل الفوري</div>
+  <div class="timeline">
+    <div class="step"><div class="num">1</div><h4>استيراد الكود</h4><p>لصق الكود في Google Apps Script</p></div>
+    <div class="step"><div class="num">2</div><h4>ضغطة واحدة</h4><p>تشغيل setupBranchSystem</p></div>
+    <div class="step"><div class="num">3</div><h4>تعبئة الإعدادات</h4><p>أسماء الفرع، الموظفين، المشاريع</p></div>
+    <div class="step"><div class="num">4</div><h4>ربط الفروع</h4><p>إدخال معرفات ملفات الفروع</p></div>
+    <div class="step"><div class="num">5</div><h4>الإطلاق 🎉</h4><p>النظام يعمل بالكامل فوراً</p></div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta">
+  <h2>ابدأ اليوم — النظام جاهز</h2>
+  <p>من إدارة الصندوق اليومي إلى تقارير الفروع المتعددة والتحليل المالي الكامل.<br>كل شيء في منظومة واحدة متكاملة، آمنة، وسهلة الاستخدام.</p>
+  <a class="cta-btn" href="#">طلب العرض التجريبي</a>
+</div>
+
+<footer>
+  <p>© 2025 — النظام المحاسبي المتكامل للفروع المتعددة. جميع الحقوق محفوظة.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Temp analysis files
+analysis_output.txt
+analysis2.txt
+
+# Old partial parts (الملف الكامل هو FULL.js)
+branch_part1_core.js
+branch_part2_settings_cash_banks.js
+branch_part3_custody_projects_salaries_partners.js
+branch_part4_customers_suppliers_analysis.js
+branch_part5_journal_trial_reports_dashboard.js
+import_engine_part1.js
+import_engine_part2.js
+import_engine_part3.js
+
+# Fix scripts (development only)
+fix1_account_names.py
+fix2_world_class.py
+fix3_world_class_5stars.py
+fix4_audit2_fixes.py
+fix5_final_5stars.py
+fix6_audit3_fixes.py
+fix7_audit4_bugs.py
+fix8_final_cleanup.py
+fix9_import_engine_fixes.py
+fix10_final3bugs.py
+fix_setup_injection.py
+audit5_scan.py
+audit6_scan.py
+debug_setup.py
+merge_import_engine.py
+patch_consolidated.py
+inject_phase35.py
+analyze_template.py
+omniledger_godmode_injection.js
+
+# Backup zip
+*.zip
